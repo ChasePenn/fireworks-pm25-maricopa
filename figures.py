@@ -42,7 +42,7 @@ save(f, "fig2_hours_by_year.png")
 
 f, ax = plt.subplots(figsize=(5, 3.5))
 for kind, g in t.groupby("holiday"):
-    ax.plot(g.wind, g.hours, M[kind], color=C[kind], label=kind)
-ax.set_xlabel("Mean wind speed, 6 h after peak (knots)"); ax.set_ylabel("Hours back to normal")
+    ax.plot(g.wind * 0.514444, g.hours, M[kind], color=C[kind], label=kind)
+ax.set_xlabel("Mean wind speed, 6 h after peak (m/s)"); ax.set_ylabel("Hours back to normal")
 ax.legend(frameon=False)
 save(f, "fig3_hours_vs_wind.png")
