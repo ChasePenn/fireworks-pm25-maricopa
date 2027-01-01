@@ -30,6 +30,8 @@ for ax, (kind, ((m, d), (bm, b0), (_, b1))) in zip(axes, A.HOLIDAYS.items()):
     ax.plot(np.nanmedian(curves, axis=0), color="black", lw=2)
     ax.set_title(kind); ax.set_xticks(range(0, 25, 6), ["6pm", "12am", "6am", "12pm", "6pm"])
 axes[0].set_ylabel("PM2.5 above normal (µg/m³)")
+for ax in axes:
+    ax.set_xlabel("Time of day")
 save(f, "fig1_excess_by_hour.png")
 
 f, axes = plt.subplots(2, 1, figsize=(7.2, 4.5), sharex=True)
@@ -37,6 +39,7 @@ for kind, g in t.groupby("holiday"):
     axes[0].plot(g.year, g.hours, M[kind] + "-", color=C[kind], label=kind)
     axes[1].plot(g.year, g.peak, M[kind] + "-", color=C[kind])
 axes[0].set_ylabel("Hours back to normal"); axes[1].set_ylabel("Peak above normal (µg/m³)")
+axes[1].set_xlabel("Year")
 axes[0].legend(frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 save(f, "fig2_hours_by_year.png")
 
